@@ -39,11 +39,11 @@ git clone <your-repo-url>
 cd Learning.Kubernetes
 
 ### 2. Create the local Kubernetes cluster with kind
-We name it "k8s-course" so it matches the project files.
+Use the pre-configured cluster file so NodePort services work on localhost:30000 automatically (no port-forward needed) and ingress is ready for later lessons.
 
-kind create cluster --name k8s-course
+kind create cluster --name k8s-course --config kind/cluster-config.yaml
 
-This takes 1-3 minutes the first time. You will see a message like "Creating cluster 'k8s-course' ... Done!"
+This takes 1-3 minutes the first time. You will see "Creating cluster 'k8s-course' ... Done!"
 
 ### 3. Build the container images
 The images must be built from the **root folder** of the repo because the Dockerfiles use full paths.
@@ -78,20 +78,10 @@ kubectl get pods -n services-demo -w
 
 You should see hello-api with TYPE=NodePort and PORT(S)=80:30000/TCP
 
-### 7. Access the API in your browser
+### 7. Open in your browser
+No port-forward needed! The cluster config maps NodePort 30000 directly to your localhost.
 
-The easiest way to reach the Hello API from your computer is to use port-forwarding. This creates a direct tunnel from your machine to the service inside the cluster.
-
-In a new terminal window, run this command (keep it running):
-
-kubectl port-forward svc/hello-api 30000:80 -n services-demo
-
-You will see output like:
-
-Forwarding from 127.0.0.1:30000 -> 8080
-Forwarding from [::1]:30000 -> 8080
-
-Now open your browser and go to:
+Go to this exact URL:
 
 **http://localhost:30000**
 
@@ -99,23 +89,9 @@ You should see:
 
 Hello Aaron!
 
-(Refresh a few times if it takes a moment the first time.)
+(Refresh a few times if it takes a moment the first time; first request warms up the .NET JIT.)
 
-If you prefer to use a different local port (e.g. 8080 instead of 30000), change the command to:
-
-kubectl port-forward svc/hello-api 8080:80 -n services-demo
-
-Then visit http://localhost:8080 instead.
-
-To stop forwarding, press Ctrl+C in the terminal window.
-
-## How it works (quick explanation)
-
-- **Name.Api** is a tiny web server that always answers "Aaron" on port 8080.
-- **Hello.Api** calls Name.Api using the Kubernetes internal DNS name `name-api.services-demo.svc.cluster.local`.
-- Both run as Deployments inside the `services-demo` namespace.
-- The hello-api Service is type **NodePort** → kind exposes it on your computer's port 30000.
-- ImagePullPolicy is not set (defaults to IfNotPresent) → works because we loaded the images manually.
+Port 30001 and 30002 are also mapped if you add more NodePort services later.
 
 ## Troubleshooting
 
@@ -123,11 +99,13 @@ To stop forwarding, press Ctrl+C in the terminal window.
   Reload images: `kind load docker-image hello-api:dev --name k8s-course` (same for name-api)
 
 - Connection refused on localhost:30000?  
-  Confirm service nodePort: `kubectl get svc hello-api -n services-demo`  
-  Make sure kind cluster is running: `kubectl cluster-info`
+  Confirm service uses NodePort 30000: `kubectl get svc hello-api -n services-demo`  
+  Restart cluster if mappings lost: `kind delete cluster --name k8s-course && kind create cluster --name k8s-course --config kind/cluster-config.yaml`  
+  Then rebuild/load/apply yamls again.
 
-- Want to stop and clean up?
-  kind delete cluster --name k8s-course
+- Want to stop and clean up? `kind delete cluster --name k8s-course`
+
+- Changed code? Delete deployment first: `kubectl delete deployment hello-api -n services-demo`, rebuild image, reload to kind, then re-apply yaml.
 
 ## Optional: Make changes and rebuild
 
@@ -137,6 +115,11 @@ To stop forwarding, press Ctrl+C in the terminal window.
 4. Delete and recreate the deployment:
    kubectl delete deployment hello-api -n services-demo
    kubectl apply -f services/k8s/hello-api.yaml
+
+**Cluster recreation tip:**  
+If you delete/recreate the cluster often (e.g. for ingress testing), the full setup is:
+kind delete cluster --name k8s-course
+kind create cluster --name k8s-course --config kind/cluster-config.yaml
 
 Have fun learning Kubernetes!
 
