@@ -36,12 +36,13 @@ You need these tools installed:
 
 ### 1. Clone the repository
 git clone <your-repo-url>
+
 cd Learning.Kubernetes
 
 ### 2. Create the local Kubernetes cluster with kind
 Use the pre-configured cluster file so NodePort services work on localhost:30000 automatically (no port-forward needed) and ingress is ready for later lessons.
 
-kind create cluster --name k8s-course --config kind/cluster-config.yaml
+kind create cluster --name k8s-course --config services/kind/cluster-config.yaml
 
 This takes 1-3 minutes the first time. You will see "Creating cluster 'k8s-course' ... Done!"
 
@@ -60,13 +61,16 @@ Both commands should finish with something like "Successfully tagged name-api:de
 Kind does not see your local Docker images automatically, so load them:
 
 kind load docker-image hello-api:dev --name k8s-course
+
 kind load docker-image name-api:dev --name k8s-course
 
 ### 5. Apply the Kubernetes manifests
 This creates the namespace, deployments, and services:
 
 kubectl apply -f services/k8s/namespace.yaml
+
 kubectl apply -f services/k8s/hello-api.yaml
+
 kubectl apply -f services/k8s/name-api.yaml
 
 You should see messages like "namespace/services-demo created", "deployment.apps/hello-api created", etc.
