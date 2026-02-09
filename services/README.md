@@ -78,8 +78,20 @@ kubectl get pods -n services-demo -w
 
 You should see hello-api with TYPE=NodePort and PORT(S)=80:30000/TCP
 
-### 7. Open in your browser
-Go to this exact URL:
+### 7. Access the API in your browser
+
+The easiest way to reach the Hello API from your computer is to use port-forwarding. This creates a direct tunnel from your machine to the service inside the cluster.
+
+In a new terminal window, run this command (keep it running):
+
+kubectl port-forward svc/hello-api 30000:80 -n services-demo
+
+You will see output like:
+
+Forwarding from 127.0.0.1:30000 -> 8080
+Forwarding from [::1]:30000 -> 8080
+
+Now open your browser and go to:
 
 **http://localhost:30000**
 
@@ -87,7 +99,15 @@ You should see:
 
 Hello Aaron!
 
-(If it does not work immediately, wait 10-20 seconds and refresh; the first request can take a moment while pods warm up.)
+(Refresh a few times if it takes a moment the first time.)
+
+If you prefer to use a different local port (e.g. 8080 instead of 30000), change the command to:
+
+kubectl port-forward svc/hello-api 8080:80 -n services-demo
+
+Then visit http://localhost:8080 instead.
+
+To stop forwarding, press Ctrl+C in the terminal window.
 
 ## How it works (quick explanation)
 

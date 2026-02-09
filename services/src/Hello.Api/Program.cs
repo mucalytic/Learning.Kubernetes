@@ -2,8 +2,7 @@ using Hello.Api;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddHttpClient("name-api", Configuration.HttpClientSettings)
-                .ConfigurePrimaryHttpMessageHandler(Configuration.HttpMessageHandlerSettings);
+builder.Services.AddHttpClient("name-api", Configuration.HttpClientSettings);
 
 var app = builder.Build();
 
