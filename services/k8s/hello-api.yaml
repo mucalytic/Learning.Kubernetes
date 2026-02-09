@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: hello-api
-          image: k8scourse/module6-hello-api:1
+          image: hello-api:dev
           ports:
             - containerPort: 8080
           resources:
