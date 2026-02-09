@@ -1,6 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "services", "services", "{402BD1E1-97A5-48F7-B641-2C67CCA4F651}"
+	ProjectSection(SolutionItems) = preProject
+		services\README.md = services\README.md
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{4B0B5B0F-2F42-43F9-981E-508B283FED49}"
 EndProject
