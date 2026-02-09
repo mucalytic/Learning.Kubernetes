@@ -1,8 +1,28 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "services", "services", "{402BD1E1-97A5-48F7-B641-2C67CCA4F651}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hello.Api", "services\Hello.Api\Hello.Api.csproj", "{E819D487-8554-454A-BECA-D6C91C046349}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Name.Api", "services\Name.Api\Name.Api.csproj", "{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E819D487-8554-454A-BECA-D6C91C046349} = {402BD1E1-97A5-48F7-B641-2C67CCA4F651}
+		{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84} = {402BD1E1-97A5-48F7-B641-2C67CCA4F651}
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E819D487-8554-454A-BECA-D6C91C046349}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E819D487-8554-454A-BECA-D6C91C046349}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E819D487-8554-454A-BECA-D6C91C046349}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E819D487-8554-454A-BECA-D6C91C046349}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
