@@ -2,9 +2,18 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "services", "services", "{402BD1E1-97A5-48F7-B641-2C67CCA4F651}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hello.Api", "services\Hello.Api\Hello.Api.csproj", "{E819D487-8554-454A-BECA-D6C91C046349}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{4B0B5B0F-2F42-43F9-981E-508B283FED49}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Name.Api", "services\Name.Api\Name.Api.csproj", "{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "k8s", "k8s", "{5C7EEF1F-94B8-49E2-9800-B06B3199DFBA}"
+	ProjectSection(SolutionItems) = preProject
+		services\k8s\hello-api.yaml = services\k8s\hello-api.yaml
+		services\k8s\namespace.yaml = services\k8s\namespace.yaml
+		services\k8s\name-api.yaml = services\k8s\name-api.yaml
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hello.Api", "services\src\Hello.Api\Hello.Api.csproj", "{E819D487-8554-454A-BECA-D6C91C046349}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Name.Api", "services\src\Name.Api\Name.Api.csproj", "{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,8 +21,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{E819D487-8554-454A-BECA-D6C91C046349} = {402BD1E1-97A5-48F7-B641-2C67CCA4F651}
-		{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84} = {402BD1E1-97A5-48F7-B641-2C67CCA4F651}
+		{4B0B5B0F-2F42-43F9-981E-508B283FED49} = {402BD1E1-97A5-48F7-B641-2C67CCA4F651}
+		{5C7EEF1F-94B8-49E2-9800-B06B3199DFBA} = {402BD1E1-97A5-48F7-B641-2C67CCA4F651}
+		{E819D487-8554-454A-BECA-D6C91C046349} = {4B0B5B0F-2F42-43F9-981E-508B283FED49}
+		{8B2CEA04-3B9B-4109-8F2F-7D5FD255AF84} = {4B0B5B0F-2F42-43F9-981E-508B283FED49}
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{E819D487-8554-454A-BECA-D6C91C046349}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
